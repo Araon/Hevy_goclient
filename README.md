@@ -95,8 +95,11 @@ Integration smoke test:
 
 ## Endpoint Coverage (v1)
 
-| Resource | Supported operations |
-| --- | --- |
-| Workouts | list, list-all, get, create, update |
-| Routines | list, list-all, get, create, update |
-| Exercise templates | list, list-all, get, create |
+
+| Resource           | Supported operations                |
+| ------------------ | ----------------------------------- |
+| Workouts           | list, list-all, get, create, update |
+| Routines           | list, list-all, get, create, update |
+| Exercise templates | list, list-all, get, create         |
+
+
