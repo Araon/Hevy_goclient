@@ -84,3 +84,50 @@ func (c *Client) UpdateWorkout(ctx context.Context, workoutID string, body gen.P
 	}
 	return &payload, nil
 }
+
+type WorkoutCountResponse struct {
+	WorkoutCount int `json:"workout_count"`
+}
+
+type ListWorkoutEventsOptions struct {
+	Page     int
+	PageSize int
+	Since    string
+}
+
+func (c *Client) GetWorkoutCount(ctx context.Context) (int, error) {
+	resp, err := c.raw.GetV1WorkoutsCount(ctx, nil)
+	if err != nil {
+		return 0, err
+	}
+	var payload WorkoutCountResponse
+	if err := decodeResponse(resp, 200, &payload); err != nil {
+		return 0, err
+	}
+	return payload.WorkoutCount, nil
+}
+
+func (c *Client) ListWorkoutEvents(ctx context.Context, opts *ListWorkoutEventsOptions) (*gen.PaginatedWorkoutEvents, error) {
+	params := &gen.GetV1WorkoutsEventsParams{}
+	if opts != nil {
+		if opts.Page > 0 {
+			params.Page = intPtr(opts.Page)
+		}
+		if opts.PageSize > 0 {
+			params.PageSize = intPtr(opts.PageSize)
+		}
+		if opts.Since != "" {
+			params.Since = &opts.Since
+		}
+	}
+
+	resp, err := c.raw.GetV1WorkoutsEvents(ctx, params)
+	if err != nil {
+		return nil, err
+	}
+	var payload gen.PaginatedWorkoutEvents
+	if err := decodeResponse(resp, 200, &payload); err != nil {
+		return nil, err
+	}
+	return &payload, nil
+}

@@ -13,6 +13,10 @@ Go client for the [Hevy API](https://api.hevyapp.com/docs/#/), generated from a 
   - workouts
   - routines
   - exercise templates
+  - body measurements
+  - exercise history
+  - routine folders
+  - user info
 
 ## Install
 
@@ -49,6 +53,13 @@ func main() {
 	log.Printf("fetched %d workouts", len(workouts))
 }
 ```
+
+More runnable examples:
+
+- `go run ./examples/basic`
+- `go run ./examples/user_info`
+- `go run ./examples/workout_events`
+- `go run ./examples/body_measurements`
 
 ## Configuration
 
@@ -98,8 +109,12 @@ Integration smoke test:
 
 | Resource           | Supported operations                |
 | ------------------ | ----------------------------------- |
-| Workouts           | list, list-all, get, create, update |
+| Workouts           | list, list-all, get, create, update, count, events |
 | Routines           | list, list-all, get, create, update |
 | Exercise templates | list, list-all, get, create         |
+| Body measurements  | list, list-all, get-by-date, create, update-by-date |
+| Exercise history   | get-by-exercise-template            |
+| Routine folders    | list, list-all, get, create         |
+| User info          | get                                 |
 
 
